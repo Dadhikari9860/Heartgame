@@ -1,0 +1,138 @@
+.leaderboard-container {
+  min-height: calc(100vh - 80px);
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.leaderboard-card {
+  background: rgba(255, 255, 255, 0.95);
+  padding: 2.5rem;
+  border-radius: 15px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.leaderboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.leaderboard-header h2 {
+  color: #667eea;
+  font-size: 2rem;
+}
+
+.refresh-button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.refresh-button:hover:not(:disabled) {
+  background: #5568d3;
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.loading-message,
+.empty-message {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+  font-size: 1.2rem;
+}
+
+.leaderboard-table {
+  overflow-x: auto;
+}
+
+.leaderboard-row {
+  display: grid;
+  grid-template-columns: 80px 1fr 120px 100px 150px;
+  gap: 1rem;
+  padding: 1rem;
+  border-bottom: 1px solid #e0e0e0;
+  align-items: center;
+}
+
+.leaderboard-row.header {
+  font-weight: 600;
+  color: #667eea;
+  background: #f8f9fa;
+  border-radius: 8px;
+  margin-bottom: 0.5rem;
+}
+
+.leaderboard-row.current-user {
+  background: #e7f3ff;
+  border-left: 4px solid #667eea;
+  border-radius: 5px;
+}
+
+.rank-col {
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.username-col {
+  font-weight: 500;
+}
+
+.score-col {
+  text-align: center;
+  font-weight: 600;
+  color: #667eea;
+  font-size: 1.1rem;
+}
+
+.level-col {
+  text-align: center;
+}
+
+.date-col {
+  text-align: right;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+  .leaderboard-container {
+    padding: 1rem;
+  }
+
+  .leaderboard-card {
+    padding: 1.5rem;
+  }
+
+  .leaderboard-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .leaderboard-row {
+    grid-template-columns: 60px 1fr 80px;
+    gap: 0.5rem;
+    font-size: 0.9rem;
+  }
+
+  .level-col,
+  .date-col {
+    display: none;
+  }
+
+  .leaderboard-row.header {
+    grid-template-columns: 60px 1fr 80px;
+  }
+}
